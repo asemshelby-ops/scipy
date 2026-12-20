@@ -734,7 +734,7 @@ class _ProbabilityDistribution(ABC):
     def variance(self, *, method):
         r"""Variance, a measure of dispersion
 
-        For real-line distributions, the mean is the second central moment.
+        For real-line distributions, the variance is the second central moment.
 
         The variance :math:`\nu` of a random angle :math:`X` is defined ([2]_ 29) as
 
@@ -893,7 +893,7 @@ class _ProbabilityDistribution(ABC):
     def kurtosis(self, *, method):
         r"""Kurtosis, a measure of tailedness
 
-        For real-line distributions, the skewness is the standardized fourth moment.
+        For real-line distributions, the kurtosis is the standardized fourth moment.
 
         The kurtosis :math:`k` of a circular random variable :math:`X` is defined
         ([2]_ 31) as
@@ -2052,7 +2052,7 @@ class _ProbabilityDistribution(ABC):
 
         Parameters
         ----------
-        x : array_like
+        logp : array_like
             The argument of the inverse log-CCDF.
         method : {None, 'formula', 'complement', 'inversion'}
             The strategy used to evaluate the inverse log-CCDF.
@@ -2061,9 +2061,9 @@ class _ProbabilityDistribution(ABC):
 
             - ``'formula'``: use a formula for the inverse log-CCDF itself
             - ``'complement'``: evaluate the inverse log-CDF at the
-              logarithmic complement of `x` (see Notes)
+              logarithmic complement of `logp` (see Notes)
             - ``'inversion'``: solve numerically for the argument at which the
-              log-CCDF is equal to `x`
+              log-CCDF is equal to `logp`
 
             Not all `method` options are available for all distributions.
             If the selected `method` is not available, a ``NotImplementedError``
@@ -2083,7 +2083,7 @@ class _ProbabilityDistribution(ABC):
         inverse log-CCDF returns its minimum value of :math:`l` at
         :math:`\log(p) = \log(1) = 0` and its maximum value of :math:`r` at
         :math:`\log(p) = \log(0) = -\infty`. Because the log-CCDF has range
-        :math:`[-\infty, 0]`, the inverse log-CDF is only defined on the
+        :math:`[-\infty, 0]`, the inverse log-CCDF is only defined on the
         negative reals; for :math:`\log(p) > 0`, `ilogccdf` returns ``nan``.
 
         Occasionally, it is needed to find the argument of the CCDF for which
@@ -2101,7 +2101,7 @@ class _ProbabilityDistribution(ABC):
         See Also
         --------
         iccdf
-        ilogccdf
+        logccdf
 
         Examples
         --------
